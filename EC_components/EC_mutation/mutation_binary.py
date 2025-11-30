@@ -1,5 +1,5 @@
 from .mutation_strategy import MutationStrategy
-from EC_representation.binary_genotype import BinaryGenotype
+from ..EC_representation import BinaryGenotype
 
 class MutationBinary(MutationStrategy[BinaryGenotype]):
     

@@ -1,12 +1,9 @@
 from .parent_selection_strategy import ParentSelectionStrategy
 from ..individual import Individual
-
 from enum import Enum
 import math
 import random
-
-from EC_representation.genotype import Genotype
-
+from ..EC_representation import Genotype
 from typing import TypeVar
 
 TGenome = TypeVar('TGenome', bound=Genotype)

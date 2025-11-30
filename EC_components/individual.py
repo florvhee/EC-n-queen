@@ -1,7 +1,5 @@
-from typing import Self, TypeVar, Generic
-from EC_representation.genotype import Genotype
-from EC_representation.phenotype import Phenotype
-from EC_representation.genotypeRepresentation import GenotypeRepresentation
+from typing import TypeVar, Generic
+from .EC_representation import Genotype
 
 TGenome = TypeVar('TGenome', bound=Genotype)
 

@@ -11,7 +11,7 @@ class StoppingCondition:
         if self.max_generations > 0 and population.age > self.max_generations:
             return True
         
-        if self.target_fitness > 0.0001 and population.best_individual.fitness > self.target_fitness:
+        if self.target_fitness > 0.0001 and abs(population.best_individual.fitness - self.target_fitness) < 0.0001:
             return True
         
         if self.no_improvement_generations > 0 and (population.age - population.age_found_best) > self.no_improvement_generations:

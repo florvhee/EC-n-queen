@@ -1,7 +1,6 @@
 from .problem import Problem
 from typing import TypeVar, Callable
-from EC_representation.genotype import Genotype
-from EC_representation.phenotype import Phenotype
+from .EC_representation import Genotype, Phenotype
 
 TGenome = TypeVar('TGenome', bound=Genotype)
 TPhenotype = TypeVar('TPhenotype', bound=Phenotype)

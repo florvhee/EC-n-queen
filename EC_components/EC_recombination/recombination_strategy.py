@@ -1,12 +1,15 @@
 from typing import TypeVar, Generic
-from EC_representation.genotype import Genotype
+from abc import ABC, abstractmethod
+from ..EC_representation import Genotype
 
 TGenome = TypeVar('TGenome', bound=Genotype)
 
-class RecombinationStrategy(Generic[TGenome]):
+class RecombinationStrategy(Generic[TGenome], ABC):
     
-    def recombine(self, parents: list[TGenome]) -> list[TGenome]:
+    @abstractmethod
+    def recombine(self, parents: list[TGenome], crossover_rate: float) -> list[TGenome]:
         raise NotImplementedError
     
+    @abstractmethod
     def get_number_of_parents(self) -> int:
         raise NotImplementedError

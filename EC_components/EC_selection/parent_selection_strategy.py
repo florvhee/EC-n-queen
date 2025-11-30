@@ -1,12 +1,11 @@
-from abc import abstractmethod
+from abc import abstractmethod, ABC
 from ..individual import Individual
-from EC_representation.genotype import Genotype
-
+from ..EC_representation import Genotype
 from typing import TypeVar, Generic
 
 TGenome = TypeVar('TGenome', bound=Genotype)
 
-class ParentSelectionStrategy(Generic[TGenome]):
+class ParentSelectionStrategy(Generic[TGenome], ABC):
 
     @abstractmethod
     def precompute(self, individuals: list[Individual[TGenome]]) -> None:

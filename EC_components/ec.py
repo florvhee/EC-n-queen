@@ -1,15 +1,14 @@
 from typing import Any, TypeVar, Generic
-from EC_components.population import Population
-from EC_components.ec_config import ECConfig
-from EC_components.EC_survival.survivor_strategy import SurvivorStrategy
-from EC_selection.parent_selection_strategy import ParentSelectionStrategy
+from .population import Population
 from .stopping_condition import StoppingCondition
-from EC_components.individual import Individual
-from EC_components.EC_representation.genotype import Genotype
-from EC_components.EC_representation.phenotype import Phenotype
-from EC_recombination.recombination_strategy import RecombinationStrategy
-from EC_mutation.mutation_strategy import MutationStrategy
-from EC_components.problem import Problem
+from .ec_config import ECConfig
+from .individual import Individual
+from .problem import Problem
+from .EC_survival import SurvivorStrategy
+from .EC_selection import ParentSelectionStrategy
+from .EC_representation import Genotype, Phenotype
+from .EC_recombination import RecombinationStrategy
+from .EC_mutation import MutationStrategy
 
 TGenome = TypeVar('TGenome', bound=Genotype)
 TPhenotype = TypeVar('TPhenotype', bound=Phenotype)
@@ -31,7 +30,7 @@ class ECSolver(Generic[TGenome, TPhenotype]):
         self.problem = problem
 
 
-    def solve(self) -> Any:
+    def solve(self) -> Population[TGenome]:
         population: Population[TGenome] = Population(self.initialize_individuals())
         self.evaluate_individuals(population, population.individuals)
         while not self.stopping_condition.should_stop(population):
@@ -39,7 +38,8 @@ class ECSolver(Generic[TGenome, TPhenotype]):
             new_generation = self.generate_new_generation(population)
             population.individuals += new_generation
             self.evaluate_individuals(population, new_generation)
-            population.individuals = self.survivor_strategy.select_survivors(population.individuals)
+            population.individuals = self.survivor_strategy.select_survivors(population.individuals, self.config.population_size)
+        return population
 
 
     def initialize_individuals(self) -> list[Individual[TGenome]]:
@@ -55,7 +55,7 @@ class ECSolver(Generic[TGenome, TPhenotype]):
         while len(new_generation) < total_children:
             parents = self.selection_strategy.select_parents(population.individuals, num_parents)
             # DO CROSSOVER
-            offsprings = self.crossover_operator.recombine(list(map(lambda ind: ind.genotype, parents)))
+            offsprings = self.crossover_operator.recombine(list(map(lambda ind: ind.genotype, parents)), self.config.crossover_rate)
             # Limit to the number of children needed
             offsprings = offsprings[:min(len(offsprings), total_children - len(new_generation))]
             # DO MUTATION
